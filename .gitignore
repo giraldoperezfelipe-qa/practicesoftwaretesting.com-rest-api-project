@@ -19,6 +19,7 @@ out/
 logs/
 test-output/
 screenshots/
+allure-results/
 
 # Local Environment & Secrets
 .env
