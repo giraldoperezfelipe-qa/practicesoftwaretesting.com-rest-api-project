@@ -1,3 +1,3 @@
 package models.requests;
 
-public record LoginRequest(String email, String password) {}
+public record LoginRequest(Object email, String password) {}
