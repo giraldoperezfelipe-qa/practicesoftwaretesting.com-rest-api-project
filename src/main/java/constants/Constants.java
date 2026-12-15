@@ -15,6 +15,8 @@ public final class Constants {
             "Expiration time is not 300, please check. Current one is: ";
     public static final String ACCESS_TOKEN_IS_NOT_A_JWT_ERROR =
             "Access token is not a JWT, please check. Current one is: ";
+    public static final String LOGIN_ERROR_IS_NOT_MATCHING =
+            "Login error in response doesn't match, please check. Current one is: ";
 
     //Other constants
     public static final String JWT_REGEX =
