@@ -41,10 +41,10 @@ public class AccountInfoTest {
         );
     }
 
-    @DisplayName("Account info must match for each logged user: ")
+    @DisplayName("Account info retrieved must match for each logged user: ")
     @ParameterizedTest(name = "{0}")
     @MethodSource(USERS_TO_LOGIN_DATA_PROVIDERS_PATH + "getUsersToTest")
-    public void accountInfoMustMatchForEachLoggedUser(User user) {
+    public void accountInfoRetrievedMustMatchForEachLoggedUser(User user) {
         LoginResponse loginResponse = doLogin(authClient, user, 200);
 
         AccountDetailsResponse accountDetailsResponse =
