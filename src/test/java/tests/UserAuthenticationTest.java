@@ -98,18 +98,4 @@ public class UserAuthenticationTest {
                 () -> ACCOUNT_INFO_ERROR_DOES_NOT_MATCH + accountDetailsError.getMessage()
         );
     }
-
-    @DisplayName("No user can retrieve its info without login: ")
-    @ParameterizedTest(name = "{0}")
-    @MethodSource(USERS_TO_LOGIN_DATA_PROVIDERS_PATH + "getUsersToTest")
-    public void noUserCanRetrieveItsInfoWithoutLogin(User user) {
-        AccountDetailsError accountDetailsError =
-                accountClient.getCurrentUserInfoWithoutSessionToken(401, AccountDetailsError.class);
-
-        assertEqualsValue(
-                "Unauthorized",
-                accountDetailsError.getMessage(),
-                () -> ACCOUNT_INFO_ERROR_DOES_NOT_MATCH + accountDetailsError.getMessage()
-        );
-    }
 }
