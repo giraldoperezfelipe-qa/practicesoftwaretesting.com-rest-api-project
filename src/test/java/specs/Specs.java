@@ -1,24 +1,29 @@
 package specs;
 
-import io.restassured.http.ContentType;
+import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
+import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 import io.restassured.specification.ResponseSpecification;
-import io.qameta.allure.restassured.AllureRestAssured;
 
 import static helpers.GetConfigProperties.getApiUrl;
 
 public final class Specs {
-
-    private Specs() {
-    }
-
+    //Every request must have this: base URI, accept header, Allure reporting
     public static RequestSpecification base() {
         return new RequestSpecBuilder()
                 .setBaseUri(getApiUrl())
                 .setContentType(ContentType.JSON)
                 .addFilter(new AllureRestAssured())
+                .build();
+    }
+
+    //Requests without a body and with authentication bearer (GET, DELETE)
+    public static RequestSpecification authenticated(String token) {
+        return new RequestSpecBuilder()
+                .addRequestSpecification(base())
+                .addHeader("Authorization", "Bearer " + token)
                 .build();
     }
 
