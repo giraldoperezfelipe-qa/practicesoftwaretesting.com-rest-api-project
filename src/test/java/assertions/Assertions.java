@@ -8,8 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class Assertions {
-    public static <T> void assertEqualsValue
-            (T expected, T actual, Supplier<String> errorMessage) {
+    public static <T> void assertEqualsValue(T expected, T actual, Supplier<String> errorMessage) {
         assertEquals(Objects.requireNonNull(expected), actual, errorMessage);
     }
 
