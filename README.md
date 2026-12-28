@@ -8,7 +8,7 @@ An end-to-end test automation framework built with **Java**, **REST Assured**, *
 
 ## 🚀 Features
 
-1. **API REST Assured:** Fluent, maintainable HTTP request/response validation covering: requests, JSON payloads with Jackson serialization, response deserialization with POJOs, response status code checks, and response body checks.
+1. **API REST Assured:** Fluent, maintainable HTTP request/response validation covering: requests, JSON payloads with Jackson serialization, response deserialization with POJOs, response status code checks, and response body checks sometimes with custom matchers.
 2. **Data-Driven Testing:** Externalized test data handling and parameterized test execution.
 3. **Allure Reporting:** Complete test execution reports with attached request/response logs, and step-by-step execution details.
 
