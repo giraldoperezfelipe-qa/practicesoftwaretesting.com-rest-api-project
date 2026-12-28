@@ -77,20 +77,34 @@ public class UserAuthenticationTest {
 
     @DisplayName("Each user must be able to logout: ")
     @ParameterizedTest(name = "{0}")
-    //Receive the test data from the data provider
     @MethodSource(USERS_TO_LOGIN_DATA_PROVIDERS_PATH + "getUsersToTest")
     public void adminOrCustomerMustBeAbleToLogout(User user) {
         LoginResponse loginResponse = doLogin(authClient, user, 200);
 
-        accountClient.expectedUserInfoResponse(
+        accountClient.getCurrentUserInfo(
                 loginResponse.getAccessToken(),
                 200,
                 AccountDetailsResponse.class
         );
 
-        //For this demo project, logout is dropping the session token and using the services without it
+        //For this demo project, logout means dropping the session token and retrieving
+        //the account info without it
         AccountDetailsError accountDetailsError =
-                accountClient.expectedFailedUserInfoResponse(401, AccountDetailsError.class);
+                accountClient.getCurrentUserInfoWithoutSessionToken(401, AccountDetailsError.class);
+
+        assertEqualsValue(
+                "Unauthorized",
+                accountDetailsError.getMessage(),
+                () -> ACCOUNT_INFO_ERROR_DOES_NOT_MATCH + accountDetailsError.getMessage()
+        );
+    }
+
+    @DisplayName("No user can retrieve its info without login: ")
+    @ParameterizedTest(name = "{0}")
+    @MethodSource(USERS_TO_LOGIN_DATA_PROVIDERS_PATH + "getUsersToTest")
+    public void noUserCanRetrieveItsInfoWithoutLogin(User user) {
+        AccountDetailsError accountDetailsError =
+                accountClient.getCurrentUserInfoWithoutSessionToken(401, AccountDetailsError.class);
 
         assertEqualsValue(
                 "Unauthorized",

@@ -3,38 +3,37 @@ package clients;
 import io.restassured.response.Response;
 import specs.Specs;
 
-import static constants.Constants.USER_PATH;
 import static constants.Constants.ME_PATH;
+import static constants.Constants.USER_PATH;
 import static io.restassured.RestAssured.given;
 
 public class AccountClient {
-    public Response getUserInfo(String sessionToken) {
+    private static final String CURRENT_USER_PATH = USER_PATH + ME_PATH;
+
+    public Response getCurrentUser(String sessionToken) {
         return given()
-                .spec(Specs.base())
                 .spec(Specs.authenticated(sessionToken))
                 .when()
-                .get(USER_PATH + ME_PATH);
+                .get(CURRENT_USER_PATH);
     }
 
-    public Response attemptToGetUserInfoWithoutAuthToken() {
+    public Response getCurrentUserWithoutToken() {
         return given()
                 .spec(Specs.base())
                 .when()
-                .get(USER_PATH + ME_PATH);
+                .get(CURRENT_USER_PATH);
     }
 
-    public <T> T expectedUserInfoResponse
-            (String sessionToken, int expectedStatus, Class<T> responseClass) {
-        return getUserInfo(sessionToken)
-                .then()
-                .spec(Specs.expectedStatusCode(expectedStatus))
-                .extract()
-                .as(responseClass);
+    public <T> T getCurrentUserInfo(String sessionToken, int expectedStatus, Class<T> responseClass) {
+        return as(getCurrentUser(sessionToken), expectedStatus, responseClass);
     }
 
-    public <T> T expectedFailedUserInfoResponse
-            (int expectedStatus, Class<T> responseClass) {
-        return attemptToGetUserInfoWithoutAuthToken()
+    public <T> T getCurrentUserInfoWithoutSessionToken(int expectedStatus, Class<T> responseClass) {
+        return as(getCurrentUserWithoutToken(), expectedStatus, responseClass);
+    }
+
+    private <T> T as(Response response, int expectedStatus, Class<T> responseClass) {
+        return response
                 .then()
                 .spec(Specs.expectedStatusCode(expectedStatus))
                 .extract()
