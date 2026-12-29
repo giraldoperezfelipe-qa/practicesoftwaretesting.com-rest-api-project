@@ -12,7 +12,7 @@ public final class InvalidLoginData {
     private static final String RESOURCE_PATH =
             "testdata/invalid_credentials_login.json";
     private static final InvalidLoginScenariosListWrapper SCENARIOS =
-            JsonDataReader.readFromResource(RESOURCE_PATH, InvalidLoginScenariosListWrapper.class);
+            JsonDataReader.readAndMapToClass(RESOURCE_PATH, InvalidLoginScenariosListWrapper.class);
 
     private static Stream<InvalidLoginScenario> streamOf(List<InvalidLoginScenario> scenarios) {
         Objects.requireNonNull(scenarios, "Scenario list cannot be null in " + RESOURCE_PATH);

@@ -2,6 +2,7 @@ package clients;
 
 import io.restassured.response.Response;
 import specs.Specs;
+import utils.SchemaValidator;
 
 import static constants.Constants.ME_PATH;
 import static constants.Constants.USER_PATH;
@@ -24,19 +25,28 @@ public class AccountClient {
                 .get(CURRENT_USER_PATH);
     }
 
-    public <T> T getCurrentUserInfo(String sessionToken, int expectedStatus, Class<T> responseClass) {
-        return as(getCurrentUser(sessionToken), expectedStatus, responseClass);
+    private void checkExpectedStatusInResponse(Response response, int expectedStatus) {
+        response.then().spec(Specs.expectedStatusCode(expectedStatus));
     }
+
+    private <T> T extractAs(Response response, Class<T> responseClass) {
+        return response.then().extract().as(responseClass);
+    }
+
+    public <T> T getCurrentUserInfo(String sessionToken, int expectedStatus,
+                                    String schemaPath, Class<T> responseClass) {
+        Response response = getCurrentUser(sessionToken);
+
+        checkExpectedStatusInResponse(response, expectedStatus);
+        SchemaValidator.validate(response, schemaPath);
+
+        return extractAs(response, responseClass);
+    }
+
 
     public <T> T getCurrentUserInfoWithoutSessionToken(int expectedStatus, Class<T> responseClass) {
-        return as(getCurrentUserWithoutToken(), expectedStatus, responseClass);
-    }
-
-    private <T> T as(Response response, int expectedStatus, Class<T> responseClass) {
-        return response
-                .then()
-                .spec(Specs.expectedStatusCode(expectedStatus))
-                .extract()
-                .as(responseClass);
+        Response response = getCurrentUserWithoutToken();
+        checkExpectedStatusInResponse(response, expectedStatus);
+        return extractAs(response, responseClass);
     }
 }
