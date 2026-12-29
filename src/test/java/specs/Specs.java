@@ -8,6 +8,7 @@ import io.restassured.specification.RequestSpecification;
 import io.restassured.specification.ResponseSpecification;
 
 import static helpers.GetConfigProperties.getApiUrl;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
 public final class Specs {
     //Every request must have this: base URI, accept header, Allure reporting
@@ -30,6 +31,12 @@ public final class Specs {
     public static ResponseSpecification expectedStatusCode(int expectedStatusCode) {
         return new ResponseSpecBuilder()
                 .expectStatusCode(expectedStatusCode)
+                .build();
+    }
+
+    public static ResponseSpecification matchesSchema(String schemaPath) {
+        return new ResponseSpecBuilder()
+                .expectBody(matchesJsonSchemaInClasspath(schemaPath))
                 .build();
     }
 }
