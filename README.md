@@ -1,9 +1,8 @@
 # Practice Software Testing – API Rest Java Framework
 
 An end-to-end test automation framework built with **Java**, **REST Assured**, **JUnit**, and **Maven** targeting the [Practice Software Testing](https://practicesoftwaretesting.com/) demo e-commerce application.
-<img width="1805" height="407" alt="image" src="https://github.com/user-attachments/assets/2758ff53-c059-465d-be56-73745d064e87" />
-<img width="1917" height="881" alt="image" src="https://github.com/user-attachments/assets/9eff7302-b4cd-4970-a841-e50f99a29c4f" />
-
+<img width="1806" height="415" alt="image" src="https://github.com/user-attachments/assets/a9b3a70e-73f5-4607-ba70-8b1262c719b1" />
+<img width="1917" height="873" alt="image" src="https://github.com/user-attachments/assets/48f77f36-cd74-4e24-a9c2-e8dd4808ce4c" />
 
 
 ## 🚀 Features
