@@ -1,0 +1,117 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "id",
+    "provider",
+    "first_name",
+    "last_name",
+    "phone",
+    "dob",
+    "email",
+    "totp_enabled",
+    "created_at",
+    "address"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "provider": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "first_name": {
+      "type": "string"
+    },
+    "last_name": {
+      "type": "string"
+    },
+    "phone": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dob": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "email": {
+      "type": "string"
+    },
+    "totp_enabled": {
+      "type": "boolean"
+    },
+    "created_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$"
+    },
+    "address": {
+      "type": "object",
+      "required": [
+        "street",
+        "house_number",
+        "city",
+        "state",
+        "country",
+        "postal_code"
+      ],
+      "properties": {
+        "street": {
+          "type": "string"
+        },
+        "house_number": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "city": {
+          "type": "string"
+        },
+        "state": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "country": {
+          "type": "string"
+        },
+        "postal_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "admin"
+      ]
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "failed_login_attempts": {
+      "type": "integer"
+    }
+  },
+  "dependencies": {
+    "role": [
+      "enabled",
+      "failed_login_attempts"
+    ],
+    "enabled": [
+      "role"
+    ],
+    "failed_login_attempts": [
+      "role"
+    ]
+  }
+}

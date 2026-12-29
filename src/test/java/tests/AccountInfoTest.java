@@ -35,7 +35,7 @@ public class AccountInfoTest {
                 accountClient.getCurrentUserInfoWithoutSessionToken(401, AccountDetailsError.class);
 
         assertEqualsValue(
-                "Unauthorized",
+                UNAUTHORIZED,
                 accountDetailsError.getMessage(),
                 () -> ACCOUNT_INFO_ERROR_DOES_NOT_MATCH + accountDetailsError.getMessage()
         );
@@ -51,6 +51,7 @@ public class AccountInfoTest {
                 accountClient.getCurrentUserInfo(
                         loginResponse.getAccessToken(),
                         200,
+                        ACCOUNT_SCHEMA_PATH,
                         AccountDetailsResponse.class
                 );
 

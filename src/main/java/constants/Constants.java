@@ -1,6 +1,9 @@
 package constants;
 
 public final class Constants {
+    //Words
+    public static final String UNAUTHORIZED = "Unauthorized";
+
     //Paths
     public static final String USER_PATH = "/users";
     public static final String LOGIN_PATH = "/login";
@@ -9,6 +12,7 @@ public final class Constants {
             "dataproviders.InvalidLoginData#";
     public static final String USERS_TO_LOGIN_DATA_PROVIDERS_PATH =
             "dataproviders.UsersToLogin#";
+    public static final String ACCOUNT_SCHEMA_PATH = "schemas/account-schema.json";
 
     //Errors
     public static final String TOKEN_TYPE_IS_NOT_MATCHING_ERROR =
