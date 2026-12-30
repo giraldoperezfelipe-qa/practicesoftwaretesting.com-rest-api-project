@@ -3,14 +3,16 @@ package models.responses.login;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 
+import static constants.LoginFieldsResponse.*;
+
 @Getter
 public class LoginResponse {
-    @JsonProperty("access_token")
+    @JsonProperty(ACCESS_TOKEN)
     private String accessToken;
 
-    @JsonProperty("token_type")
+    @JsonProperty(TOKEN_TYPE)
     private String tokenType;
 
-    @JsonProperty("expires_in")
+    @JsonProperty(EXPIRES_IN)
     private int expiresIn;
 }

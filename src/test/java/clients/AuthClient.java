@@ -3,6 +3,7 @@ package clients;
 import io.restassured.response.Response;
 import models.requests.login.LoginRequest;
 import specs.Specs;
+import utils.SchemaValidator;
 
 import static constants.Constants.USER_PATH;
 import static constants.Constants.LOGIN_PATH;
@@ -19,11 +20,14 @@ public class AuthClient {
 
     //Implement method returning wildcard class, to map response body as 'valid login' or 'failed login'
     public <T> T loginExpecting(Object email, String password,
-                                int expectedStatus, Class<T> responseClass) {
-        return login(email, password)
-                .then()
-                .spec(Specs.expectedStatusCode(expectedStatus))
-                .extract()
-                .as(responseClass);
+                                int expectedStatus, String schemaPath, Class<T> responseClass) {
+        Response response = login(email, password);
+        response.then().spec(Specs.expectedStatusCode(expectedStatus));
+
+        if (!schemaPath.isEmpty()) {
+            SchemaValidator.validate(response, schemaPath);
+        }
+
+        return response.then().extract().as(responseClass);
     }
 }
