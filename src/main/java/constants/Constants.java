@@ -16,7 +16,7 @@ public final class Constants {
             "dataproviders.UsersToLogin#";
 
     //Schemas paths
-    public static final String ACCOUNT_SCHEMA_PATH = "schemas/account-schema.json";
+    public static final String ACCOUNT_SCHEMA_PATH = "schemas/account-response-schema.json";
     public static final String LOGIN_RESPONSE_SCHEMA_PATH = "schemas/login-response-schema.json";
 
     //Errors
