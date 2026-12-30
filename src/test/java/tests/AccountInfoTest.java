@@ -45,7 +45,8 @@ public class AccountInfoTest {
     @ParameterizedTest(name = "{0}")
     @MethodSource(USERS_TO_LOGIN_DATA_PROVIDERS_PATH + "getUsersToTest")
     public void accountInfoRetrievedMustMatchForEachLoggedUser(User user) {
-        LoginResponse loginResponse = doLogin(authClient, user, 200);
+        LoginResponse loginResponse =
+                doLogin(authClient, user, 200, LOGIN_RESPONSE_SCHEMA_PATH);
 
         AccountDetailsResponse accountDetailsResponse =
                 accountClient.getCurrentUserInfo(
