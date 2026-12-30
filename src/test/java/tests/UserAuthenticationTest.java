@@ -14,9 +14,10 @@ import org.junit.jupiter.params.provider.MethodSource;
 import testdata.models.invalidloginscenarios.InvalidLoginScenario;
 
 import static assertions.Assertions.assertEqualsValue;
-import static assertions.Assertions.assertMatchesRegex;
 import static constants.Constants.*;
 import static helpers.Helpers.doLogin;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static custommatchers.LoginResponseMatcher.isValidLogin;
 
 public class UserAuthenticationTest {
     private AuthClient authClient;
@@ -33,23 +34,10 @@ public class UserAuthenticationTest {
     //Receive the test data from the data provider
     @MethodSource(USERS_TO_LOGIN_DATA_PROVIDERS_PATH + "getUsersToTest")
     public void shouldAuthenticateAsAdminAndCustomer(User user) {
-        LoginResponse loginResponse = doLogin(authClient, user, 200);
+        LoginResponse loginResponse =
+                doLogin(authClient, user, 200, LOGIN_RESPONSE_SCHEMA_PATH);
 
-        assertMatchesRegex(
-                JWT_REGEX,
-                loginResponse.getAccessToken(),
-                () -> ACCESS_TOKEN_IS_NOT_A_JWT_ERROR + loginResponse.getAccessToken()
-        );
-        assertEqualsValue(
-                "bearer",
-                loginResponse.getTokenType(),
-                () -> TOKEN_TYPE_IS_NOT_MATCHING_ERROR + loginResponse.getTokenType()
-        );
-        assertEqualsValue(
-                300,
-                loginResponse.getExpiresIn(),
-                () -> EXPIRATION_TIME_CHANGED_ERROR + loginResponse.getExpiresIn()
-        );
+        assertThat(loginResponse, isValidLogin());
     }
 
     @DisplayName("Login invalid scenario: ")
@@ -65,6 +53,7 @@ public class UserAuthenticationTest {
                         invalidLoginScenario.email,
                         invalidLoginScenario.password,
                         invalidLoginScenario.responseCode,
+                        "",
                         ErrorResponse.class
                 );
 
@@ -79,7 +68,8 @@ public class UserAuthenticationTest {
     @ParameterizedTest(name = "{0}")
     @MethodSource(USERS_TO_LOGIN_DATA_PROVIDERS_PATH + "getUsersToTest")
     public void adminOrCustomerMustBeAbleToLogout(User user) {
-        LoginResponse loginResponse = doLogin(authClient, user, 200);
+        LoginResponse loginResponse =
+                doLogin(authClient, user, 200, LOGIN_RESPONSE_SCHEMA_PATH);
 
         accountClient.getCurrentUserInfo(
                 loginResponse.getAccessToken(),

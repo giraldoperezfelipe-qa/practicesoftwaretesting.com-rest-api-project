@@ -19,7 +19,7 @@ public class AccountInfoMatcher extends TypeSafeDiagnosingMatcher<AccountDetails
         return accountDetailsResponse.getRole() == null ? USER_ROLE : accountDetailsResponse.getRole();
     }
 
-    private boolean matchesField(String field, String expected, String actual, Description mismatch) {
+    private boolean matchesCondition(String field, String expected, String actual, Description mismatch) {
         if (expected.equals(actual)) {
             return true;
         }
@@ -32,14 +32,10 @@ public class AccountInfoMatcher extends TypeSafeDiagnosingMatcher<AccountDetails
         String actualName =
                 accountDetailsResponse.getFirstName() + " " + accountDetailsResponse.getLastName();
 
-        boolean nameIsTheSame =
-                matchesField("name", expectedUser.name(), actualName, mismatch);
-        boolean roleIsTheSame =
-                matchesField("role", expectedUser.role(), actualRoleOf(accountDetailsResponse), mismatch);
-        boolean emailIsTheSame =
-                matchesField("email", expectedUser.email(), accountDetailsResponse.getEmail(), mismatch);
+        return matchesCondition("name", expectedUser.name(), actualName, mismatch)
+                && matchesCondition("role", expectedUser.role(), actualRoleOf(accountDetailsResponse), mismatch)
+                && matchesCondition("email", expectedUser.email(), accountDetailsResponse.getEmail(), mismatch);
 
-        return nameIsTheSame && roleIsTheSame && emailIsTheSame;
     }
 
     @Override
